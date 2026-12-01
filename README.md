@@ -25,10 +25,9 @@ Throughout this journey, I have practised writing SQL queries, creating and mana
 
 To strengthen my practical knowledge of SAP HANA, understand database development and analytical modelling, and apply these concepts to real-world business scenarios.
 
-### 🛠️ What's Next?
+**📊 Power BI – Data Analytics & Business Intelligence**
 
-Applying these concepts to build **SAP HANA Sales & Customer Analytics**, a hands-on project focused on sales analysis, customer insights, data modelling, and analytical reporting.
-
-This repository will continue to evolve as I explore and implement more SAP HANA concepts.
+As an extension of my SAP HANA learning journey, I have developed an interactive Power BI dashboard as part of the SAP HANA Sales & Customer Analytics project. 
+This implementation helped me understand how database technologies and business intelligence tools work together to transform raw data into meaningful business insights.
 
 **Learning by doing. Building by practicing. Growing with SAP HANA!!** 💻🔥
