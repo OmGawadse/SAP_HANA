@@ -1,0 +1,68 @@
+ // SAP HANA SALES & CUSTOMER ANALYTICS
+// POWER BI - DAX CALCULATIONS
+
+// 1. NET REVENUE
+// Calculate discounted sales value per sales item.
+
+NET_REVENUE =
+sales_items_data[QUANTITY] *
+ROUND(
+    sales_items_data[UNIT_PRICE] *
+    (1 - sales_items_data[DISCOUNT_PERCENT] / 100),
+    2
+)
+
+
+// 2. TOTAL REVENUE
+// Calculate total discounted sales value.
+
+TOTAL_REVENUE =
+SUM(sales_items_data[NET_REVENUE])
+
+
+// 3. TOTAL ORDERS
+// Count unique sales orders.
+
+TOTAL_ORDERS =
+DISTINCTCOUNT(sales_data[SALES_ID])
+
+
+// 4. TOTAL CUSTOMERS
+// Count unique registered customers.
+
+TOTAL_CUSTOMERS =
+DISTINCTCOUNT(customer_data[CUSTOMER_ID])
+
+
+// 5. AVERAGE ORDER VALUE
+// Calculate average sales value per order.
+
+AVG_ORDER_VALUE =
+DIVIDE([TOTAL_REVENUE], [TOTAL_ORDERS], 0)
+
+
+// 6. DELIVERED ORDERS
+// Count successfully delivered orders.
+
+DELIVERED_ORDERS =
+CALCULATE(
+    [TOTAL_ORDERS],
+    sales_data[ORDER_STATUS] = "Delivered"
+)
+
+
+// 7. CANCELLED ORDERS
+// Count cancelled orders.
+
+CANCELLED_ORDERS =
+CALCULATE(
+    [TOTAL_ORDERS],
+    sales_data[ORDER_STATUS] = "Cancelled"
+)
+
+
+// 8. CANCELLATION RATE
+// Calculate the proportion of cancelled orders.
+
+CANCELLATION_RATE =
+DIVIDE([CANCELLED_ORDERS], [TOTAL_ORDERS], 0)
