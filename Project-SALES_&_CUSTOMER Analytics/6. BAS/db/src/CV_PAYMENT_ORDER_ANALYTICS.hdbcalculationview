@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="CV_PAYMENT_ORDER_ANALYTICS" applyPrivilegeType="NONE" dataCategory="CUBE" dimensionType="" schemaVersion="3.0" defaultClient="$$client$$" visibility="reportingEnabled" outputViewType="Aggregation" calculationScenarioType="TREE_BASED" enforceSqlExecution="false">
+  <descriptions defaultDescription="Sales by payment method and order status"/>
+  <localVariables/>
+  <variableMappings/>
+  <dataSources>
+    <DataSource id="CV_SALES_REVENUE">
+      <resourceUri>CV_SALES_REVENUE</resourceUri>
+    </DataSource>
+  </dataSources>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+      <viewAttributes>
+        <viewAttribute id="PAYMENT_METHOD"/>
+        <viewAttribute id="ORDER_STATUS"/>
+        <viewAttribute id="SALES_ID"/>
+        <viewAttribute id="PURCHASE_DATE"/>
+        <viewAttribute id="QUANTITY"/>
+        <viewAttribute id="NET_REVENUE"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="CV_SALES_REVENUE">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PAYMENT_METHOD" source="PAYMENT_METHOD"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_STATUS" source="ORDER_STATUS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="SALES_ID" source="SALES_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="PURCHASE_DATE" source="PURCHASE_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="QUANTITY" source="QUANTITY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="NET_REVENUE" source="NET_REVENUE"/>
+      </input>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Projection_1">
+    <attributes>
+      <attribute id="PAYMENT_METHOD" order="1" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Payment Method"/>
+        <keyMapping columnObjectName="Projection_1" columnName="PAYMENT_METHOD"/>
+      </attribute>
+      <attribute id="ORDER_STATUS" order="2" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Order Status"/>
+        <keyMapping columnObjectName="Projection_1" columnName="ORDER_STATUS"/>
+      </attribute>
+      <attribute id="SALES_ID" order="3" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Sales ID"/>
+        <keyMapping columnObjectName="Projection_1" columnName="SALES_ID"/>
+      </attribute>
+      <attribute id="PURCHASE_DATE" order="4" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Purchase Date"/>
+        <keyMapping columnObjectName="Projection_1" columnName="PURCHASE_DATE"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <baseMeasures>
+      <measure id="QUANTITY" order="5" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Quantity"/>
+        <measureMapping columnObjectName="Projection_1" columnName="QUANTITY"/>
+      </measure>
+      <measure id="NET_REVENUE" order="6" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Net Revenue"/>
+        <measureMapping columnObjectName="Projection_1" columnName="NET_REVENUE"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup" expanded="true">
+        <upperLeftCorner x="110" y="90"/>
+      </shape>
+      <shape modelObjectName="Projection_1" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="110" y="230"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

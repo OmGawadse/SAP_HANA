@@ -1,0 +1,13 @@
+{
+  "name": "sales-analytics-db",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Deploy the Sales and Customer Analytics calculation views to a bound HDI container",
+  "scripts": {
+    "start": "node node_modules/@sap/hdi-deploy/deploy.js"
+  },
+  "dependencies": {
+    "@sap/hana-client": "2.30.27",
+    "@sap/hdi-deploy": "5.7.0"
+  }
+}

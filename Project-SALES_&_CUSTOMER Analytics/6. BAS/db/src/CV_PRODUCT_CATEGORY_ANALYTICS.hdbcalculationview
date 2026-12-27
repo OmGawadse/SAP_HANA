@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="CV_PRODUCT_CATEGORY_ANALYTICS" applyPrivilegeType="NONE" dataCategory="CUBE" dimensionType="" schemaVersion="3.0" defaultClient="$$client$$" visibility="reportingEnabled" outputViewType="Aggregation" calculationScenarioType="TREE_BASED" enforceSqlExecution="false">
+  <descriptions defaultDescription="Product and category sales"/>
+  <localVariables/>
+  <variableMappings/>
+  <dataSources>
+    <DataSource id="PRODUCT_EXT">
+      <resourceUri>PRODUCT_EXT</resourceUri>
+    </DataSource>
+    <DataSource id="CATEGORY_EXT">
+      <resourceUri>CATEGORY_EXT</resourceUri>
+    </DataSource>
+    <DataSource id="CV_SALES_REVENUE">
+      <resourceUri>CV_SALES_REVENUE</resourceUri>
+    </DataSource>
+  </dataSources>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+      <viewAttributes>
+        <viewAttribute id="PRODUCT_ID"/>
+        <viewAttribute id="PRODUCT_NAME"/>
+        <viewAttribute id="CATEGORY_ID"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="PRODUCT_EXT">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_ID" source="PRODUCT_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_NAME" source="PRODUCT_NAME"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_ID" source="CATEGORY_ID"/>
+      </input>
+    </calculationView>
+    <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2">
+      <viewAttributes>
+        <viewAttribute id="CATEGORY_ID"/>
+        <viewAttribute id="CATEGORY_NAME"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="CATEGORY_EXT">
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_ID" source="CATEGORY_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_NAME" source="CATEGORY_NAME"/>
+      </input>
+    </calculationView>
+    <calculationView xsi:type="Calculation:JoinView" id="Join_1" cardinality="CN_1" joinType="inner">
+      <viewAttributes>
+        <viewAttribute id="PRODUCT_ID"/>
+        <viewAttribute id="PRODUCT_NAME"/>
+        <viewAttribute id="CATEGORY_ID"/>
+        <viewAttribute id="CATEGORY_NAME"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="Projection_1">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_ID" source="PRODUCT_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_NAME" source="PRODUCT_NAME"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_ID" source="CATEGORY_ID"/>
+      </input>
+      <input node="Projection_2">
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_ID" source="CATEGORY_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_NAME" source="CATEGORY_NAME"/>
+      </input>
+      <joinAttribute name="CATEGORY_ID"/>
+    </calculationView>
+    <calculationView xsi:type="Calculation:ProjectionView" id="Projection_3">
+      <viewAttributes>
+        <viewAttribute id="PRODUCT_ID"/>
+        <viewAttribute id="PURCHASE_DATE"/>
+        <viewAttribute id="ORDER_STATUS"/>
+        <viewAttribute id="QUANTITY"/>
+        <viewAttribute id="NET_REVENUE"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="CV_SALES_REVENUE">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_ID" source="PRODUCT_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="PURCHASE_DATE" source="PURCHASE_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_STATUS" source="ORDER_STATUS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="QUANTITY" source="QUANTITY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="NET_REVENUE" source="NET_REVENUE"/>
+      </input>
+    </calculationView>
+    <calculationView xsi:type="Calculation:JoinView" id="Join_2" cardinality="CN_1" joinType="inner">
+      <viewAttributes>
+        <viewAttribute id="PRODUCT_ID"/>
+        <viewAttribute id="PURCHASE_DATE"/>
+        <viewAttribute id="ORDER_STATUS"/>
+        <viewAttribute id="QUANTITY"/>
+        <viewAttribute id="NET_REVENUE"/>
+        <viewAttribute id="PRODUCT_NAME"/>
+        <viewAttribute id="CATEGORY_ID"/>
+        <viewAttribute id="CATEGORY_NAME"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="Projection_3">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_ID" source="PRODUCT_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="PURCHASE_DATE" source="PURCHASE_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_STATUS" source="ORDER_STATUS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="QUANTITY" source="QUANTITY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="NET_REVENUE" source="NET_REVENUE"/>
+      </input>
+      <input node="Join_1">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_ID" source="PRODUCT_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="PRODUCT_NAME" source="PRODUCT_NAME"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_ID" source="CATEGORY_ID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="CATEGORY_NAME" source="CATEGORY_NAME"/>
+      </input>
+      <joinAttribute name="PRODUCT_ID"/>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Join_2">
+    <attributes>
+      <attribute id="PRODUCT_ID" order="1" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Product ID"/>
+        <keyMapping columnObjectName="Join_2" columnName="PRODUCT_ID"/>
+      </attribute>
+      <attribute id="PRODUCT_NAME" order="2" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Product Name"/>
+        <keyMapping columnObjectName="Join_2" columnName="PRODUCT_NAME"/>
+      </attribute>
+      <attribute id="CATEGORY_ID" order="3" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Category ID"/>
+        <keyMapping columnObjectName="Join_2" columnName="CATEGORY_ID"/>
+      </attribute>
+      <attribute id="CATEGORY_NAME" order="4" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Category Name"/>
+        <keyMapping columnObjectName="Join_2" columnName="CATEGORY_NAME"/>
+      </attribute>
+      <attribute id="PURCHASE_DATE" order="5" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Purchase Date"/>
+        <keyMapping columnObjectName="Join_2" columnName="PURCHASE_DATE"/>
+      </attribute>
+      <attribute id="ORDER_STATUS" order="6" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Order Status"/>
+        <keyMapping columnObjectName="Join_2" columnName="ORDER_STATUS"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <baseMeasures>
+      <measure id="QUANTITY" order="7" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Quantity"/>
+        <measureMapping columnObjectName="Join_2" columnName="QUANTITY"/>
+      </measure>
+      <measure id="NET_REVENUE" order="8" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Net Revenue"/>
+        <measureMapping columnObjectName="Join_2" columnName="NET_REVENUE"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup" expanded="true">
+        <upperLeftCorner x="459" y="90"/>
+      </shape>
+      <shape modelObjectName="Projection_1" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="24" y="595"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+      <shape modelObjectName="Projection_2" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="318" y="595"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+      <shape modelObjectName="Join_1" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="171" y="398"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+      <shape modelObjectName="Projection_3" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="615" y="595"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+      <shape modelObjectName="Join_2" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="459" y="228"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+      <shape modelObjectName="Projection_1" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+        <upperLeftCorner x="25" y="32"/>
+        <rectangleSize width="250"/>
+      </shape>
+      <shape modelObjectName="Projection_2" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+        <upperLeftCorner x="380" y="32"/>
+        <rectangleSize width="250"/>
+      </shape>
+      <shape modelObjectName="Projection_3" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
+        <upperLeftCorner x="25" y="32"/>
+        <rectangleSize width="250"/>
+      </shape>
+      <shape modelObjectName="Join_1" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
+        <upperLeftCorner x="380" y="32"/>
+        <rectangleSize width="250"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

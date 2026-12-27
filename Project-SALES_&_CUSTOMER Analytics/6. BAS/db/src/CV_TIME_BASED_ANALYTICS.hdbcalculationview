@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="CV_TIME_BASED_ANALYTICS" applyPrivilegeType="NONE" dataCategory="CUBE" dimensionType="" schemaVersion="3.0" defaultClient="$$client$$" visibility="reportingEnabled" outputViewType="Aggregation" calculationScenarioType="TREE_BASED" enforceSqlExecution="false">
+  <descriptions defaultDescription="Daily, monthly and annual sales"/>
+  <localVariables/>
+  <variableMappings/>
+  <dataSources>
+    <DataSource id="CV_SALES_REVENUE">
+      <resourceUri>CV_SALES_REVENUE</resourceUri>
+    </DataSource>
+  </dataSources>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+      <viewAttributes>
+        <viewAttribute id="PURCHASE_DATE"/>
+        <viewAttribute id="ORDER_STATUS"/>
+        <viewAttribute id="QUANTITY"/>
+        <viewAttribute id="NET_REVENUE"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="CV_SALES_REVENUE">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PURCHASE_DATE" source="PURCHASE_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_STATUS" source="ORDER_STATUS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="QUANTITY" source="QUANTITY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="NET_REVENUE" source="NET_REVENUE"/>
+      </input>
+    </calculationView>
+    <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2">
+      <viewAttributes>
+        <viewAttribute id="PURCHASE_DATE"/>
+        <viewAttribute id="ORDER_STATUS"/>
+        <viewAttribute id="QUANTITY"/>
+        <viewAttribute id="NET_REVENUE"/>
+      </viewAttributes>
+      <calculatedViewAttributes>
+        <calculatedViewAttribute id="SALES_YEAR" datatype="INTEGER" expressionLanguage="SQL">
+          <formula>YEAR("PURCHASE_DATE")</formula>
+        </calculatedViewAttribute>
+        <calculatedViewAttribute id="SALES_MONTH" datatype="INTEGER" expressionLanguage="SQL">
+          <formula>MONTH("PURCHASE_DATE")</formula>
+        </calculatedViewAttribute>
+      </calculatedViewAttributes>
+      <input node="Projection_1">
+        <mapping xsi:type="Calculation:AttributeMapping" target="PURCHASE_DATE" source="PURCHASE_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_STATUS" source="ORDER_STATUS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="QUANTITY" source="QUANTITY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="NET_REVENUE" source="NET_REVENUE"/>
+      </input>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Projection_2">
+    <attributes>
+      <attribute id="SALES_YEAR" order="1" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Sales Year"/>
+        <keyMapping columnObjectName="Projection_2" columnName="SALES_YEAR"/>
+      </attribute>
+      <attribute id="SALES_MONTH" order="2" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Sales Month"/>
+        <keyMapping columnObjectName="Projection_2" columnName="SALES_MONTH"/>
+      </attribute>
+      <attribute id="PURCHASE_DATE" order="3" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Purchase Date"/>
+        <keyMapping columnObjectName="Projection_2" columnName="PURCHASE_DATE"/>
+      </attribute>
+      <attribute id="ORDER_STATUS" order="4" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Order Status"/>
+        <keyMapping columnObjectName="Projection_2" columnName="ORDER_STATUS"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <baseMeasures>
+      <measure id="QUANTITY" order="5" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Quantity"/>
+        <measureMapping columnObjectName="Projection_2" columnName="QUANTITY"/>
+      </measure>
+      <measure id="NET_REVENUE" order="6" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Net Revenue"/>
+        <measureMapping columnObjectName="Projection_2" columnName="NET_REVENUE"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup" expanded="true">
+        <upperLeftCorner x="110" y="90"/>
+      </shape>
+      <shape modelObjectName="Projection_1" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="110" y="385"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+      <shape modelObjectName="Projection_2" modelObjectNameSpace="CalculationView" expanded="true">
+        <upperLeftCorner x="110" y="230"/>
+        <rectangleSize height="30" width="200"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

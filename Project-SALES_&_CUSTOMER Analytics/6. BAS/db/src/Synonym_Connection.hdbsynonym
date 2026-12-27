@@ -1,0 +1,38 @@
+{
+  "SALES_EXT": {
+    "target": {
+      "schema": "MAIN_PROJECT",
+      "object": "SALES"
+    }
+  },
+  "SALES_ITEMS_EXT": {
+    "target": {
+      "schema": "MAIN_PROJECT",
+      "object": "SALES_ITEMS"
+    }
+  },
+  "CUSTOMER_EXT": {
+    "target": {
+      "schema": "MAIN_PROJECT",
+      "object": "CUSTOMER"
+    }
+  },
+  "PRODUCT_EXT": {
+    "target": {
+      "schema": "MAIN_PROJECT",
+      "object": "PRODUCT"
+    }
+  },
+  "REGION_EXT": {
+    "target": {
+      "schema": "MAIN_PROJECT",
+      "object": "REGION"
+    }
+  },
+  "CATEGORY_EXT": {
+    "target": {
+      "schema": "MAIN_PROJECT",
+      "object": "CATEGORY"
+    }
+  }
+}
